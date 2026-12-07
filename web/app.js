@@ -323,12 +323,18 @@ async function selectFamily(key) {
   history.replaceState(null, "", "#" + key);
 }
 
+// loads are chained, so a quick family switch can never leave another family's map in the worker
 let mapInWorker = null;
-async function loadMapIntoWorker() {
-  const key = state.fam;
-  if (mapInWorker === key) return;
-  await call("set_map", JSON.stringify(state.map));
-  mapInWorker = key;
+let mapLoading = Promise.resolve();
+function loadMapIntoWorker() {
+  mapLoading = mapLoading.then(async () => {
+    const key = state.fam;
+    if (mapInWorker === key || !state.maps[key]) return;
+    mapInWorker = null;
+    await call("set_map", JSON.stringify(state.maps[key]));
+    mapInWorker = key;
+  });
+  return mapLoading;
 }
 
 // ------------------------------------------------------------------ clicks
