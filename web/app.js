@@ -11,7 +11,7 @@ const COLORS = { gray: "#59595e", fol: "#c7c7cc", stokes: "#111111", anti: "#1f5
 const $ = (id) => document.getElementById(id);
 
 // ------------------------------------------------------------------ worker
-const worker = new Worker("worker.js");
+const worker = new Worker("worker.js", { type: "module" });
 let pyReady = false;
 let nextId = 1;
 const pending = new Map();
@@ -22,6 +22,7 @@ function call(cmd, ...args) {
     worker.postMessage({ id, cmd, args });
   });
 }
+worker.onerror = (e) => status("py-status", "Python worker failed: " + (e.message || "cannot start"), "err");
 worker.onmessage = (ev) => {
   const m = ev.data;
   if (m.type === "ready") {
@@ -362,7 +363,7 @@ async function run(job) {
       status("calc-status", "solving the Boutroux condition…", "busy");
       overlay("solving the Boutroux condition…");
       const p = state.prevLam;
-      const r = JSON.parse(await call("boutroux", job.a[0], job.a[1], p ? p[0] : null, p ? p[1] : null));
+      const r = JSON.parse(await call("boutroux", job.a[0], job.a[1], p ? p[0] : undefined, p ? p[1] : undefined));
       if (token !== state.token) return;
       if (!r.ok) {
         state.graph = null;
@@ -409,11 +410,17 @@ async function drawCurrent(token, t0) {
   const names = { anti: "anti-Stokes graph", stokes: "Stokes graph", both: "Stokes + anti-Stokes" };
   setGraphText(
     `a = ${fmtC(state.a[0], state.a[1], 4)},  λ = ${fmtC(state.lam[0], state.lam[1], 8)}\n` +
-      `${how}${dz}\n${names[G.which]}: ${G.n_saddles} saddle connection(s), drift ${fmtE(G.max_drift)}`,
+      `${how}${dz}\n${names[G.which]}: ${saddles(G)}, drift ${fmtE(G.max_drift)}`,
     false,
   );
   status("calc-status", `${dt.toFixed(1)} s`);
   legend(G.which);
+}
+
+function saddles(G) {
+  if (G.which !== "both") return `${G.n_saddles} saddle connection(s)`;
+  const n = Object.fromEntries(G.layers.map((L) => [L.kind, L.n_saddles]));
+  return `saddle connections: Stokes ${n.stokes}, anti-Stokes ${n.anti}`;
 }
 
 function setGraphText(t, dim) {

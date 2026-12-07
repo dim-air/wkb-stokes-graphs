@@ -1,11 +1,11 @@
-// Web Worker: Pyodide + numpy + the WKB library; all numerics run here, the page never freezes.
+// Module Web Worker: Pyodide + numpy + the WKB library; all numerics run here, the page never freezes.
 const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/";
-importScripts(PYODIDE + "pyodide.js");
 const FILES = ["stokes_wkb.py", "wkb_expr.py", "boutroux.py", "web_api.py"];
 
 let py = null;
 const ready = (async () => {
   const t0 = performance.now();
+  const { loadPyodide } = await import(PYODIDE + "pyodide.mjs");
   py = await loadPyodide({ indexURL: PYODIDE });
   await py.loadPackage("numpy");
   for (const f of FILES) {
