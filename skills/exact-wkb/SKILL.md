@@ -129,6 +129,9 @@ ax = gl.plot_gray(curves, rep["window"], landmarks=rep["landmarks"])
 
 Output: `.png` and `.pkl` with `dict(curves, rep)`; each curve has `a`, the double zero `c`, the end
 `d`, `lam`, `ends` (why each end stopped), `also` (other connections giving the same line).
+Every stored point carries its own $\lambda$: an end at a triple point stores the triple-zero
+$\lambda$ there ($c=d$). Maps computed before this fix repeat the neighbouring point's $\lambda$ at
+such ends, so the zeros do not merge there: recompute them.
 
 How it works: double zeros $c$ are roots of the exact polynomial
 $G(a,c)=N_0N_1'-N_0'N_1$ (no continuation of $\lambda$ across sheets); landmarks are triple zeros;
@@ -166,7 +169,8 @@ $a,\lambda$), **a-window** (`xmin xmax ymin ymax`; empty = auto around the tripl
 + window + grid); a bad formula leaves the previous map and the typed text.
 
 Mouse/keys: left click — Boutroux $\lambda$ at $a$; right click — snap to the nearest gray-line point,
-its stored $\lambda$ (double zero); `m` — multi-start search, `n` — next solution; `g` — anti-Stokes →
+its stored $\lambda$: the turning points merge, and `quick_plot` marks a double (triple) zero with a
+red ring and a label; `m` — multi-start search, `n` — next solution; `g` — anti-Stokes →
 Stokes → both; `s` — save PNG.
 
 Boutroux solver (`boutroux.py`): Gauss–Newton in $\lambda$ (2 real unknowns) on
@@ -176,7 +180,9 @@ previous click, nearest points of the 3 nearest gray lines; otherwise a grid of 
 `max|Re P|/|P|` (normal $10^{-15}$–$10^{-12}$; accepted below $10^{-8}$).
 - Valid only when the residues of $\sqrt Q$ at poles and $\infty$ are **real** (then the condition does
   not depend on path classes); not checked by the code — check by hand for complex constants.
-- Consistency check: at a point of a gray line the solver must return the $\lambda$ stored in the pkl.
+- Consistency check: at a point of a gray line the solver must return the $\lambda$ stored in the pkl,
+  and the graph there must show merged turning points (a double zero; a triple zero at a triple
+  point). Separate turning points at a gray-line point mean a wrong $\lambda$.
 - Measured: quartic $x^4+ax^2+2x+\lambda$ and sextic sx59 ($M=17.5$, $n=9$): residual
   $\le4\cdot10^{-14}$, one solution per $a$ found, ~1.5 s per click, `m` ~10 s; anti-Stokes graph of a
   Boutroux curve: 3 saddle connections (quartic), 4 (sextic).

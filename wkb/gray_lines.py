@@ -728,7 +728,7 @@ def gray_lines(fam, window, grid=120, kmax=2, landmarks=None, progress=False, re
             if lms and _near(e, lms) < 3 * cell and r in ("landmark",):
                 lm = min(lms, key=lambda z: abs(z - e))
                 A = np.concatenate([[lm], A]) if side == 0 else np.concatenate([A, [lm]])
-                seq = ([seq[0]] + seq) if side == 0 else (seq + [seq[-1]])
+                seq = ([_landmark_state(L, lm, seq[0])] + seq) if side == 0 else (seq + [_landmark_state(L, lm, seq[-1])])
         if len(A) < 2:
             return False
         registry.append(dict(a=A, c=np.array([s.c for s in seq]), d=np.array([s.d for s in seq]),
@@ -801,6 +801,18 @@ def gray_lines(fam, window, grid=120, kmax=2, landmarks=None, progress=False, re
     rep = dict(n_curves=len(curves), n_seeds=len(sd), rejected=n_rej, cell=cell, landmarks=lms,
                free_ends=free, grid=grid, window=window)
     return curves, rep
+
+
+def _landmark_state(L, lm, nb):
+    """state at a triple point lm that ends a curve: the triple-zero solution there (c = d, lam
+    nearest to the neighbouring point's), so that the stored lam belongs to the stored a and the
+    turning points merge; nb (the neighbour) if none is found."""
+    cands = [(c, lam, num) for c, lam, num, ds in L.double_points(lm, tol=1e-4)
+             if ds and min(abs(np.array(ds) - c)) < 1e-3 * max(1, abs(c))]
+    if not cands:
+        return nb
+    c, lam, num = min(cands, key=lambda t: abs(t[1] - nb.lam))
+    return State(a=complex(lm), c=c, d=c, lam=lam, num=num, path=(c, c), obst=nb.obst, I=0j, zeros=[c, c])
 
 
 def _dedup_geometric(curves, cell, tol=0.3, frac=0.9):

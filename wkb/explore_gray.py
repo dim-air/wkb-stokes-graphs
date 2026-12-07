@@ -394,8 +394,9 @@ class GrayExplorer:
             how = "snapped to a gray line (stored λ)" if self.snapped else \
                 f"Boutroux, max|Re P| / |P| = {s['rel']:.0e}"
             nsol = f"solution {self.k + 1}/{len(self.sols)}; " if len(self.sols) > 1 else ""
-            dbl = [z for z, k in zip(spec["zeros"], spec["zero_orders"]) if k >= 2]
-            dtxt = f"; double zero at {dbl[0]:.3f}" if dbl else ""
+            dbl = [(z, k) for z, k in zip(spec["zeros"], spec["zero_orders"]) if k >= 2]
+            dname = {2: "double", 3: "triple"}
+            dtxt = f"; {dname.get(dbl[0][1], 'multiple')} zero at {dbl[0][0]:.3f}" if dbl else ""
             fs = 9 if self.layout == "side" else 7.5
             if self.layout != "side":
                 self.axs.tick_params(labelsize=7)

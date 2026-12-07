@@ -52,42 +52,12 @@ def curve_json(cv, landmarks):
     return out
 
 
-def fix_landmark_ends(fam, curves, landmarks):
-    """gray_lines appends the triple point to a curve that ends there, but repeats the neighbouring
-    point's lam / c / d for it (gray_lines.py, from_state).  For the map the stored lam must belong to
-    the stored a, so at such an end take the triple-zero solution at the landmark itself: the double
-    point c with another zero d at c, lam nearest to the neighbour's.  Returns the number fixed."""
-    if not landmarks:
-        return 0
-    L = gl.Locus(fam)
-    lms = np.asarray(landmarks, dtype=complex)
-    n = 0
-    for cv in curves:
-        for e, nb in ((0, 1), (-1, -2)):
-            a = complex(cv["a"][e])
-            if len(cv["a"]) < 2 or np.min(np.abs(lms - a)) > 1e-9 * max(1, abs(a)):
-                continue
-            cands = [(c, lam) for c, lam, num, ds in L.double_points(a, tol=1e-4)
-                     if ds and min(abs(np.array(ds) - c)) < 1e-3 * max(1, abs(c))]
-            if not cands:
-                print(f"  WARNING: no triple-zero lam at landmark {a}")
-                continue
-            c, lam = min(cands, key=lambda t: abs(t[1] - cv["lam"][nb]))
-            cv["lam"] = np.array(cv["lam"], dtype=complex); cv["c"] = np.array(cv["c"], dtype=complex)
-            cv["d"] = np.array(cv["d"], dtype=complex)
-            cv["lam"][e], cv["c"][e], cv["d"][e] = lam, c, c
-            n += 1
-    return n
-
-
 def build(name):
     F = FAMILIES[name]
     fam = gl.family(F["expr"], **F["consts"])
     t0 = time.time()
     curves, rep = gl.gray_lines(fam, F["window"], grid=F["grid"], progress=True)
     dt = time.time() - t0
-    nfix = fix_landmark_ends(fam, curves, rep["landmarks"])
-    print(f"  {nfix} curve ends at triple points: lam recomputed there")
     if rep["free_ends"]:
         print(f"WARNING {name}: free ends {rep['free_ends']}")
     out = dict(name=name, title=F["title"], expr=F["expr"], consts=F["consts"], window=list(F["window"]),
