@@ -1,8 +1,8 @@
 # wkb-stokes-graphs
 
 Stokes graphs, saddle connections and wall maps of quadratic differentials $Q(z)\,dz^2$ for exact
-WKB analysis of $\varepsilon^2\psi''=Q(z)\psi$ — a small Python library (numpy + matplotlib) and two
-[Claude skills](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview) that use it.
+WKB analysis of $\varepsilon^2\psi''=Q(z)\psi$ — a small Python library (numpy + matplotlib) and a
+[Claude skill](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview) that uses it.
 
 ![Stokes graphs](examples/gallery.png)
 
@@ -70,18 +70,17 @@ explicit (`2*x`). `python3 examples/gallery.py` redraws the picture at the top.
 | `wkb/demo_walls.py`, `explore_walls.py`, `audit_walls.py` | command-line tools |
 | `wkb/st_family.py`, `st_walls.py` | a multivalued family: the Shapiro–Tater oscillator |
 
-## Claude skills
+## Claude skill
 
-`skills/wkb-stokes-graphs` and `skills/boutroux-gray-lines` teach Claude how to use the library:
+`skills/exact-wkb` teaches Claude how to use the library (Stokes graphs, walls, gray lines):
 the rules that make a graph correct, how walls are built and checked, and the Stokes-matrix
-convention. Install them in Claude Code by linking the folders into your skills directory:
+convention. Install it in Claude Code by linking the folder into your skills directory:
 
 ```bash
-ln -s "$PWD/skills/wkb-stokes-graphs"   ~/.claude/skills/wkb-stokes-graphs
-ln -s "$PWD/skills/boutroux-gray-lines" ~/.claude/skills/boutroux-gray-lines
+ln -s "$PWD/skills/exact-wkb" ~/.claude/skills/exact-wkb
 ```
 
-In the Claude apps, zip a skill folder and upload it under *Settings → Capabilities → Skills*; the
+In the Claude apps, zip the skill folder and upload it under *Settings → Capabilities → Skills*; the
 skill then clones this repository for the code when it needs it.
 
 ![Gray lines of the quartic oscillator](examples/gray_lines_quartic.png)
@@ -89,7 +88,7 @@ skill then clones this repository for the code when it needs it.
 ## Notes and limitations
 
 Implementation notes and the history of fixes are in [`docs/NOTES.md`](docs/NOTES.md); measured
-accuracy and worked cases in [`skills/wkb-stokes-graphs/reference.md`](skills/wkb-stokes-graphs/reference.md).
+accuracy and worked cases in [`docs/REFERENCE.md`](docs/REFERENCE.md).
 Not included yet: Stokes matrices along a path, paired branch cuts, the vertical (Re P = 0) family
 of walls, Borel-resummed bases.
 

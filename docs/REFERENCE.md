@@ -1,6 +1,6 @@
 # Reference: measured numbers and worked cases
 
-Everything below is measured on this code, not estimated. Some drift values come from an earlier
+Measured numbers and worked cases for the `exact-wkb` skill. Everything below is measured on this code, not estimated. Some drift values come from an earlier
 version of the tracer; the current one gives $\sim10^{-9}$ (see `wkb/check_reference.py`).
 
 ## Tracer

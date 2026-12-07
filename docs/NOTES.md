@@ -1,8 +1,8 @@
 # Implementation notes
 
 Algorithm log of the library in `wkb/`. Usage is in the top-level README and in
-`skills/wkb-stokes-graphs/SKILL.md`; the reference numbers of
-`skills/wkb-stokes-graphs/reference.md` are reproduced by `wkb/check_reference.py`.
+`skills/exact-wkb/SKILL.md`; the reference numbers of
+`docs/REFERENCE.md` are reproduced by `wkb/check_reference.py`.
 
 | file | contents |
 |---|---|
