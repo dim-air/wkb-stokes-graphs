@@ -43,6 +43,7 @@ python3 demo_walls.py "x**3 + lam*x + 1" --out out/cubic.png     # wall map + St
 python3 explore_walls.py out/cubic.pkl                           # interactive: click → Stokes graph at λ
 python3 audit_walls.py out/cubic.pkl                             # symmetry, dangling ends
 python3 gray_lines.py "x**4 + a*x**2 + 2*x + lam" --window -6 6 -6 6 --grid 60 --out out/gl/st
+python3 explore_gray.py "x**4 + a*x**2 + 2*x + lam"                # interactive: click a → Boutroux λ → graph
 ```
 
 ```python
@@ -67,6 +68,7 @@ explicit (`2*x`). `python3 examples/gallery.py` redraws the picture at the top.
 | `wkb/param_plane.py` | periods along tracked paths, wall curves, landmarks (resultants) |
 | `wkb/wkb_expr.py` | `qparse`: formula → `(num, den)` keeping pole multiplicities |
 | `wkb/gray_lines.py` | gray lines (genus change) of a Boutroux map |
+| `wkb/boutroux.py`, `wkb/explore_gray.py` | Boutroux condition solver; clickable gray-line map (click a → λ → anti-Stokes graph) |
 | `wkb/demo_walls.py`, `explore_walls.py`, `audit_walls.py` | command-line tools |
 | `wkb/st_family.py`, `st_walls.py` | a multivalued family: the Shapiro–Tater oscillator |
 
@@ -83,7 +85,7 @@ ln -s "$PWD/skills/exact-wkb" ~/.claude/skills/exact-wkb
 In the Claude apps, zip the skill folder and upload it under *Settings → Capabilities → Skills*; the
 skill then clones this repository for the code when it needs it.
 
-![Gray lines of the quartic oscillator](examples/gray_lines_quartic.png)
+![Gray lines of the quartic oscillator and the anti-Stokes graph at a clicked point](examples/boutroux_click.png)
 
 ## Notes and limitations
 

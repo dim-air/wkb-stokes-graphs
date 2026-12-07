@@ -1,6 +1,6 @@
 ---
 name: exact-wkb
-description: "Exact WKB pictures for eps^2 psi'' = Q psi with rational Q: constant-phase (horizontal) trajectories, Stokes and anti-Stokes graphs, turning points, saddle connections, branch cuts; maps of walls in the plane of a complex parameter of a family Q(z;lambda); gray lines (genus change of the Boutroux curve) for Q(z;a,lambda). Spectral networks, Voros periods, wall-crossing, Stokes matrices. Граф Стокса, антиграф, седловые связки, стенки, серые линии, карта Бутру."
+description: "Exact WKB pictures for eps^2 psi'' = Q psi: Stokes and anti-Stokes graphs, saddle connections, walls in a parameter plane, Boutroux gray lines and a clickable gray-line map. Граф Стокса, стенки, серые линии, условие Бутру."
 ---
 
 # Exact WKB: Stokes graphs, walls, gray lines
@@ -34,6 +34,8 @@ Dependencies: `numpy`, `matplotlib` (no sympy, no scipy). Before trusting a copy
 | `gray_lines.py` | gray lines: `family`, `gray_lines`, `plot_gray`, CLI |
 | `demo_walls.py` | wall map + 3–4 Stokes graphs, writes `.png` and `.pkl` |
 | `explore_walls.py` | interactive map (matplotlib window): click → Stokes graph at that λ |
+| `boutroux.py` | Boutroux condition: for given $a$, $\lambda$ with $\operatorname{Re}\int_{e_i}^{e_j}\sqrt Q\,dz=0$ for all simple zeros (`newton`, `solve`, `default_seeds`) |
+| `explore_gray.py` | interactive gray-line map (matplotlib window): type Q, click $a$ → Boutroux $\lambda$ → anti-Stokes / Stokes graph |
 | `audit_walls.py` | audit of a map from its `.pkl`: symmetry, dangling ends, stubs |
 | `check_reference.py` | regression test; after any change to the library it must print ALL PASS |
 | `st_family.py`, `st_walls.py` | multivalued family example (Shapiro–Tater oscillator) |
@@ -143,6 +145,41 @@ Rules:
 - Write a sextic in $z=x^2$ (in $x$ all discriminant roots are double).
 - Timing on 2 cores: quartic grid 60 — under 1 min; sextic grid 100 — 3 min; complex $m$ — ~17 min.
 - Limitations: connection end is a zero only; constant denominator; one auxiliary parameter.
+
+### Clickable gray-line map with Boutroux $\lambda$ (`explore_gray.py`)
+
+```bash
+python3 explore_gray.py                                   # window; the default quartic is computed at start
+python3 explore_gray.py out/gl/quartic.pkl                # a map written by gray_lines.py
+python3 explore_gray.py "x**4 + a*x**2 + 2*x + lam" --window -6 6 -6 6 --grid 60
+python3 explore_gray.py out/gl/quartic.pkl --a 1+1j --save out/pt.png [--multi] [--which anti|stokes|both]
+```
+
+The window needs a screen, so run it on the user's own computer; in a cloud session check a point with
+`--a … --save`. If numpy/matplotlib are missing from the system python3, use a virtual environment in
+the code folder (`python3 -m venv .venv && .venv/bin/pip install numpy matplotlib`, then `.venv/bin/python`).
+
+Fields under the map: **Q** (same syntax as `qparse`; λ linear in the numerator, denominator free of
+$a,\lambda$), **a-window** (`xmin xmax ymin ymax`; empty = auto around the triple points, rounded to
+0.01; `view` = current zoom), **consts** (`n=9 M=17.5`, complex allowed), **grid**; Enter in Q or
+**Compute** recomputes. Maps are cached in `out/gl/explore_<formula>_<hash>.pkl` (formula + constants
++ window + grid); a bad formula leaves the previous map and the typed text.
+
+Mouse/keys: left click — Boutroux $\lambda$ at $a$; right click — snap to the nearest gray-line point,
+its stored $\lambda$ (double zero); `m` — multi-start search, `n` — next solution; `g` — anti-Stokes →
+Stokes → both; `s` — save PNG.
+
+Boutroux solver (`boutroux.py`): Gauss–Newton in $\lambda$ (2 real unknowns) on
+$\operatorname{Re}P_{ij}$ for all pairs of simple zeros, $P$ from `sw.period` along straight paths,
+$dP/d\lambda$ by one complex difference, zeros matched between steps, signs by continuity. Warm starts:
+previous click, nearest points of the 3 nearest gray lines; otherwise a grid of seeds. Report
+`max|Re P|/|P|` (normal $10^{-15}$–$10^{-12}$; accepted below $10^{-8}$).
+- Valid only when the residues of $\sqrt Q$ at poles and $\infty$ are **real** (then the condition does
+  not depend on path classes); not checked by the code — check by hand for complex constants.
+- Consistency check: at a point of a gray line the solver must return the $\lambda$ stored in the pkl.
+- Measured: quartic $x^4+ax^2+2x+\lambda$ and sextic sx59 ($M=17.5$, $n=9$): residual
+  $\le4\cdot10^{-14}$, one solution per $a$ found, ~1.5 s per click, `m` ~10 s; anti-Stokes graph of a
+  Boutroux curve: 3 saddle connections (quartic), 4 (sextic).
 
 ## Stokes-matrix convention
 
