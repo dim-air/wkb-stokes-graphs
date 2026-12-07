@@ -37,6 +37,57 @@
       header a {
         color: var(--blue);
       }
+      .skill {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 22px;
+        align-items: flex-start;
+        justify-content: space-between;
+        margin-top: 10px;
+        padding: 10px 12px;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-left: 3px solid var(--blue);
+        border-radius: 6px;
+        font-size: 13px;
+      }
+      .skill > div:first-child {
+        flex: 1 1 420px;
+      }
+      .skill code {
+        font-size: 12px;
+        background: #f4f4f6;
+        padding: 0 3px;
+        border-radius: 3px;
+      }
+      .skill details {
+        margin-top: 4px;
+        color: var(--mute);
+      }
+      .skill summary {
+        cursor: pointer;
+        color: var(--blue);
+      }
+      .skill ul {
+        margin: 4px 0 0;
+        padding-left: 18px;
+      }
+      .skill-links {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .skill a {
+        color: var(--blue);
+      }
+      .skill a.btn {
+        background: var(--blue);
+        color: #fff;
+        text-decoration: none;
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-weight: 500;
+      }
       main {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -184,8 +235,26 @@
       <p>
         Q(z; a, λ) for a in the a-plane. Gray lines: the numerator has a double zero and the anti-Stokes graph has a saddle connection from it.
         Click a point to solve the Boutroux condition Re ∮ √Q dz = 0 for λ and draw the graph. Computed in your browser with
-        <a href="https://pyodide.org">Pyodide</a>; code: <a href="https://github.com/dim-air/wkb-stokes-graphs">wkb-stokes-graphs</a>.
+        <a href="https://pyodide.org">Pyodide</a>.
       </p>
+      <div class="skill">
+        <div>
+          <b>A demo of the <code>exact-wkb</code> Claude skill.</b> The same library draws Stokes graphs, walls and gray lines for any
+          rational Q when you ask Claude for them; the skill tells Claude how to use it.
+          <details>
+            <summary>How to install</summary>
+            <ul>
+              <li><b>Claude apps</b> (claude.ai, desktop): Customize → Skills → + → Create skill → Upload a skill, and choose the zip.</li>
+              <li><b>Claude Code</b>: <code>unzip exact-wkb.zip -d ~/.claude/skills/</code></li>
+              <li>The skill fetches the Python code from <a href="https://github.com/dim-air/wkb-stokes-graphs">the repository</a> when it needs it (numpy + matplotlib).</li>
+            </ul>
+          </details>
+        </div>
+        <div class="skill-links">
+          <a class="btn" href="exact-wkb.zip" download>Download the skill (.zip)</a>
+          <a href="https://github.com/dim-air/wkb-stokes-graphs">Code on GitHub</a>
+        </div>
+      </div>
     </header>
     <main>
       <section class="panel">
