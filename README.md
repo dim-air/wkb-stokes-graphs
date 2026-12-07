@@ -14,8 +14,8 @@ WKB analysis of $\varepsilon^2\psi''=Q(z)\psi$ — a small Python library (numpy
 - **walls** in the plane of a complex parameter $\lambda$ of a family $Q(z;\lambda)$: values where a
   saddle connection appears ($\operatorname{Im}P=0$, $\operatorname{Re}P^2>0$ for a period
   $P=\int\sqrt Q\,dz$ between branch points), with the Stokes graphs at chosen points;
-- **gray lines** of a Boutroux map: parameter values where two turning points merge and the
-  anti-Stokes graph has a saddle connection from the double zero.
+- **gray lines**: parameter values where the Boutroux curve degenerates (two turning points merge and
+  the anti-Stokes graph has a saddle connection from the double zero).
 
 ![Walls of z^3 + λz + 1](examples/walls_cubic.png)
 
@@ -75,7 +75,7 @@ explicit (`2*x`). `python3 examples/gallery.py` redraws the picture at the top.
 | `wkb/stokes_wkb.py` | tracer, Stokes graphs, foliation, `quick_plot`, periods, cuts |
 | `wkb/param_plane.py` | periods along tracked paths, wall curves, landmarks (resultants) |
 | `wkb/wkb_expr.py` | `qparse`: formula → `(num, den)` keeping pole multiplicities |
-| `wkb/gray_lines.py` | gray lines (genus change) of a Boutroux map |
+| `wkb/gray_lines.py` | gray lines: where the Boutroux curve degenerates (genus drops) |
 | `wkb/boutroux.py`, `wkb/explore_gray.py` | Boutroux condition solver; clickable gray-line map (click a → λ → anti-Stokes graph) |
 | `wkb/demo_walls.py`, `explore_walls.py`, `audit_walls.py` | command-line tools |
 | `wkb/st_family.py`, `st_walls.py` | a multivalued family: the Shapiro–Tater oscillator |
