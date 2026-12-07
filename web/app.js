@@ -261,7 +261,22 @@ function drawGraph(P) {
     }
   }
   const [zr, zi] = G.zeros;
-  for (let i = 0; i < zr.length; i++) P.dot(zr[i], zi[i], G.zero_orders[i] > 1 ? 5.5 : 4.2, COLORS.zero, "#000");
+  for (let i = 0; i < zr.length; i++) {
+    const k = G.zero_orders[i];
+    if (k > 1) {
+      // merged turning points: a ring around the point and a label, so the merge is visible
+      const [px, py] = P.toPx(zr[i], zi[i]);
+      P.ctx.beginPath();
+      P.ctx.arc(px, py, 10, 0, 2 * Math.PI);
+      P.ctx.strokeStyle = COLORS.saddle;
+      P.ctx.lineWidth = 2;
+      P.ctx.stroke();
+      P.dot(zr[i], zi[i], 5.5, COLORS.saddle, "#000");
+      P.ctx.font = "600 12px -apple-system, Helvetica, Arial, sans-serif";
+      P.ctx.fillStyle = COLORS.saddle;
+      P.ctx.fillText(k === 2 ? "double zero" : k === 3 ? "triple zero" : `zero of order ${k}`, px + 13, py - 9);
+    } else P.dot(zr[i], zi[i], 4.2, COLORS.zero, "#000");
+  }
   const [pr, pi] = G.poles;
   for (let i = 0; i < pr.length; i++) P.cross(pr[i], pi[i], 5, "#000");
 }
@@ -317,17 +332,33 @@ async function loadMapIntoWorker() {
 }
 
 // ------------------------------------------------------------------ clicks
+const SNAP_PX = 6; // a plain click this close to a gray line lands on it
+
 function onMapClick(x, y, snap) {
   if (!state.map) return;
+  let best = null;
+  state.map.curves.forEach((cv) => {
+    const [ar, ai] = cv.a;
+    for (let i = 0; i < ar.length; i++) {
+      const d = (ar[i] - x) ** 2 + (ai[i] - y) ** 2;
+      if (!best || d < best.d) best = { d, a: [ar[i], ai[i]], lam: [cv.lam[0][i], cv.lam[1][i]] };
+    }
+  });
+  if (best && !snap) snap = Math.sqrt(best.d) * mapPlot.scale() <= SNAP_PX;
   if (snap) {
-    let best = null;
-    state.map.curves.forEach((cv) => {
-      const [ar, ai] = cv.a;
-      for (let i = 0; i < ar.length; i++) {
-        const d = (ar[i] - x) ** 2 + (ai[i] - y) ** 2;
-        if (!best || d < best.d) best = { d, a: [ar[i], ai[i]], lam: [cv.lam[0][i], cv.lam[1][i]] };
+    // near a triple point: take it (curve ends there carry the lam of the triple zero)
+    const [lr, li] = state.map.landmarks;
+    for (let k = 0; k < lr.length; k++) {
+      if (Math.hypot(lr[k] - x, li[k] - y) * mapPlot.scale() > SNAP_PX) continue;
+      for (const cv of state.map.curves) {
+        for (const e of [0, cv.a[0].length - 1]) {
+          if (Math.hypot(cv.a[0][e] - lr[k], cv.a[1][e] - li[k]) < 1e-9 * (1 + Math.hypot(lr[k], li[k])))
+            best = { d: 0, a: [lr[k], li[k]], lam: [cv.lam[0][e], cv.lam[1][e]] };
+        }
       }
-    });
+    }
+  }
+  if (snap) {
     if (!best) return;
     request({ a: best.a, lam: best.lam, snapped: true });
   } else {
@@ -406,7 +437,9 @@ async function drawCurrent(token, t0) {
   overlay("");
   const dt = (performance.now() - t0) / 1000;
   const how = state.snapped ? "on a gray line (stored λ)" : `Boutroux, max|Re P|/|P| = ${fmtE(state.rel)}`;
-  const dz = G.double_zero ? `, double zero at ${fmtC(G.double_zero[0], G.double_zero[1], 3)}` : "";
+  const kmax = Math.max(...G.zero_orders),
+    iz = G.zero_orders.indexOf(kmax);
+  const dz = kmax > 1 ? `, ${kmax === 2 ? "double" : kmax === 3 ? "triple" : "order-" + kmax} zero at ${fmtC(G.zeros[0][iz], G.zeros[1][iz], 3)}` : "";
   const names = { anti: "anti-Stokes graph", stokes: "Stokes graph", both: "Stokes + anti-Stokes" };
   setGraphText(
     `a = ${fmtC(state.a[0], state.a[1], 4)},  λ = ${fmtC(state.lam[0], state.lam[1], 8)}\n` +
@@ -437,7 +470,8 @@ function legend(which) {
   items.push([COLORS.fol, "foliation"]);
   $("legend").innerHTML =
     items.map(([c, t]) => `<span><i style="border-color:${c}"></i>${t}</span>`).join("") +
-    `<span><span style="color:${COLORS.zero}">●</span> turning points</span><span>× poles</span>`;
+    `<span><span style="color:${COLORS.zero}">●</span> turning points</span>` +
+    `<span><span style="color:${COLORS.saddle}">◉</span> merged turning points</span><span>× poles</span>`;
 }
 
 // ------------------------------------------------------------------ graph type switch, view resets

@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Boutroux gray lines: interactive map</title>
+    <title>Gray lines: interactive map</title>
     <style>
       :root {
         --ink: #1d1d1f;
@@ -231,9 +231,9 @@
   </head>
   <body>
     <header>
-      <h1>Boutroux gray lines: interactive map</h1>
+      <h1>Gray lines: interactive map</h1>
       <p>
-        Q(z; a, λ) for a in the a-plane. Gray lines: the numerator has a double zero and the anti-Stokes graph has a saddle connection from it.
+        Q(z; a, λ). Gray lines are the lines in the a-plane where the Boutroux curve degenerates: for some λ two turning points merge into a double zero and the anti-Stokes graph has a saddle connection from it.
         Click a point to solve the Boutroux condition Re ∮ √Q dz = 0 for λ and draw the graph. Computed in your browser with
         <a href="https://pyodide.org">Pyodide</a>.
       </p>
@@ -266,8 +266,8 @@
         <p class="info dim" id="map-info">loading map…</p>
         <div class="wrap"><canvas id="map"></canvas></div>
         <div class="hint">
-          <b>click</b>: Boutroux λ at a &nbsp;·&nbsp; <b>right click</b> or <kbd>Shift</kbd>+click: snap to the nearest gray-line point (stored λ,
-          double zero) &nbsp;·&nbsp; drag: pan &nbsp;·&nbsp; wheel: zoom
+          <b>click</b>: Boutroux λ at a &nbsp;·&nbsp; <b>click on a gray line</b>, <b>right click</b> or <kbd>Shift</kbd>+click: the nearest
+          gray-line point (stored λ, two turning points merged) &nbsp;·&nbsp; drag: pan &nbsp;·&nbsp; wheel: zoom
         </div>
       </section>
       <section class="panel">

@@ -1,6 +1,6 @@
 ---
 name: exact-wkb
-description: "Exact WKB pictures for eps^2 psi'' = Q psi: Stokes and anti-Stokes graphs, saddle connections, walls in a parameter plane, Boutroux gray lines and a clickable gray-line map. Граф Стокса, стенки, серые линии, условие Бутру."
+description: "Exact WKB pictures for eps^2 psi'' = Q psi: Stokes and anti-Stokes graphs, saddle connections, walls in a parameter plane, gray lines (where Boutroux curves degenerate) and a clickable gray-line map. Граф Стокса, стенки, серые линии, условие Бутру."
 ---
 
 # Exact WKB: Stokes graphs, walls, gray lines
@@ -11,7 +11,7 @@ Three tasks on one library, for $\varepsilon^2\psi''=Q(z)\psi$ with rational $Q$
    the Stokes graph from the turning points, saddle connections, the anti-Stokes graph, cuts.
 2. **Walls** — values of a parameter $\lambda$ of $Q(z;\lambda)$ where a saddle connection appears.
 3. **Gray lines** — values of $a$ in $Q(z;a,\lambda)$ where two turning points merge and the
-   anti-Stokes graph has a connection from the double zero (boundaries of the Boutroux map).
+   anti-Stokes graph has a connection from the double zero: the lines where the Boutroux curve degenerates.
 
 ## Where the code is
 
@@ -107,7 +107,7 @@ real, $\operatorname{Im}P^2=0$, $\operatorname{Re}P^2>0$ (anti-walls excluded).
 - **Check a map** with `audit_walls.py` (symmetry of real families $10^{-4}$–$10^{-10}$; dangling
   ends classified genuine / gap / covered / MISSING PIECE). Other symmetries: check by hand.
 
-## 3. Gray lines (Boutroux map)
+## 3. Gray lines (degeneration of Boutroux curves)
 
 $Q(z;a,\lambda)=N(z;a,\lambda)/D(z)$ with $\lambda$ entering $N$ **linearly** and $D$ independent of
 $a,\lambda$. A gray line is the set of $a$ where, for some $\lambda$, $N$ has a double zero $c$ and
