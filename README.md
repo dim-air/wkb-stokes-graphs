@@ -26,6 +26,13 @@ kept only where the tracer actually finds the saddle connection: vanishing of
 $\operatorname{Im}P$ is treated as necessary, not sufficient. Periods are followed in their own
 homotopy class as the parameter moves.
 
+## Interactive gray-line map in the browser
+
+**[dim-air.github.io/wkb-stokes-graphs](https://dim-air.github.io/wkb-stokes-graphs/)**: click a
+point of the parameter plane, λ is found from the Boutroux condition and the anti-Stokes / Stokes
+graph is drawn next to the map (cubic, quartic and sextic families; the library runs in the browser
+through Pyodide). How it is built and redeployed: [`web/README.md`](web/README.md).
+
 ## Install
 
 ```bash
