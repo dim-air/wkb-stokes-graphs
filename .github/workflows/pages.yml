@@ -2,7 +2,7 @@ name: pages
 on:
   push:
     branches: [main]
-    paths: ["web/**", "wkb/stokes_wkb.py", "wkb/wkb_expr.py", "wkb/boutroux.py", ".github/workflows/pages.yml"]
+    paths: ["web/**", "skills/**", "wkb/stokes_wkb.py", "wkb/wkb_expr.py", "wkb/boutroux.py", ".github/workflows/pages.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,6 +25,7 @@ jobs:
           cp web/index.html web/app.js web/worker.js _site/
           cp web/data/*.json _site/data/
           cp wkb/stokes_wkb.py wkb/wkb_expr.py wkb/boutroux.py web/web_api.py _site/py/
+          (cd skills && zip -r -X ../_site/exact-wkb.zip exact-wkb)
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

@@ -13,6 +13,9 @@ A static page, no server: **https://dim-air.github.io/wkb-stokes-graphs/**
   (≈1e-9 for correct curves);
 - drag to pan, wheel to zoom, "reset view" to go back.
 
+The page is a demo of the `exact-wkb` Claude skill ([`skills/exact-wkb`](../skills/exact-wkb)); the
+pages workflow zips that folder into `exact-wkb.zip`, offered for download at the top of the page.
+
 The numerics are the library in [`wkb/`](../wkb), unchanged: [Pyodide](https://pyodide.org) (Python +
 numpy compiled to WebAssembly, from cdn.jsdelivr.net) runs `stokes_wkb.py`, `wkb_expr.py`,
 `boutroux.py` in a Web Worker, so the page does not freeze. The first visit downloads Python and

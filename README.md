@@ -31,7 +31,8 @@ homotopy class as the parameter moves.
 **[dim-air.github.io/wkb-stokes-graphs](https://dim-air.github.io/wkb-stokes-graphs/)**: click a
 point of the parameter plane, λ is found from the Boutroux condition and the anti-Stokes / Stokes
 graph is drawn next to the map (cubic, quartic and sextic families; the library runs in the browser
-through Pyodide). How it is built and redeployed: [`web/README.md`](web/README.md).
+through Pyodide). It is a demo of the `exact-wkb` skill below, and the skill can be downloaded
+from the page as a zip. How it is built and redeployed: [`web/README.md`](web/README.md).
 
 ## Install
 
@@ -89,8 +90,9 @@ convention. Install it in Claude Code by linking the folder into your skills dir
 ln -s "$PWD/skills/exact-wkb" ~/.claude/skills/exact-wkb
 ```
 
-In the Claude apps, zip the skill folder and upload it under *Settings → Capabilities → Skills*; the
-skill then clones this repository for the code when it needs it.
+In the Claude apps, download the zip from the [map page](https://dim-air.github.io/wkb-stokes-graphs/exact-wkb.zip)
+(or zip the folder yourself) and upload it under *Customize → Skills → + → Create skill → Upload a skill*;
+the skill then clones this repository for the code when it needs it.
 
 ![Gray lines of the quartic oscillator and the anti-Stokes graph at a clicked point](examples/boutroux_click.png)
 
