@@ -574,6 +574,13 @@ def quick_plot(Q, zeros, poles=(), zero_orders=None, pole_orders=None, R=None, c
     if zeros:
         ax.scatter([z.real for z in zeros], [z.imag for z in zeros], s=34, c="#e67e22", zorder=5,
                    edgecolors="k", linewidths=0.5, label="turning points")
+        multi = [(z, k) for z, k in zip(zeros, zero_orders) if k >= 2]     # merged turning points
+        if multi:
+            ax.scatter([z.real for z, _ in multi], [z.imag for z, _ in multi], s=190, facecolors="none",
+                       edgecolors="#c0392b", linewidths=1.6, zorder=6, label="merged turning points")
+            for z, k in multi:
+                ax.annotate({2: "double zero", 3: "triple zero"}.get(k, f"zero of order {k}"), (z.real, z.imag),
+                            xytext=(8, 7), textcoords="offset points", color="#c0392b", fontsize=8, zorder=7)
     if poles:
         ax.scatter([p.real for p in poles], [p.imag for p in poles], s=46, marker="x", c="k", zorder=5,
                    label="poles")
